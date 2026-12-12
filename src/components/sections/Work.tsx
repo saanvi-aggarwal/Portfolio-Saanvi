@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { PROJECTS, ProjectItem } from '@/lib/data';
-import { TechLogo } from '@/components/ui/TechLogo';
+import { PROJECTS } from '@/lib/data';
 
 export function Work() {
   const [activeId, setActiveId] = useState<string>(PROJECTS[0].id);
@@ -130,10 +129,10 @@ export function Work() {
                       <div className="flex-1 overflow-y-auto">
                         {project.mockupType === 'email-classifier' ? (
                           <EmailClassifierMockup />
-                        ) : project.mockupType === 'instruction-simulator' ? (
-                          <InstructionSimulatorMockup />
+                        ) : project.mockupType === 'medtrack' ? (
+                          <MedTrackMockup />
                         ) : (
-                          <LibraryConsoleMockup />
+                          <AlloyMarketplaceMockup />
                         )}
                       </div>
 
@@ -228,10 +227,10 @@ export function Work() {
                       </div>
                       {project.mockupType === 'email-classifier' ? (
                         <EmailClassifierMockup />
-                      ) : project.mockupType === 'instruction-simulator' ? (
-                        <InstructionSimulatorMockup />
+                      ) : project.mockupType === 'medtrack' ? (
+                        <MedTrackMockup />
                       ) : (
-                        <LibraryConsoleMockup />
+                        <AlloyMarketplaceMockup />
                       )}
                     </div>
 
@@ -283,62 +282,66 @@ export function Work() {
   );
 }
 
-// 1. Grayscale Interactive Mockup for AI Email Classifier
+// 1. Grayscale Interactive Mockup for AI Email Priority Classifier (TF-IDF + Logistic Regression + Streamlit)
 function EmailClassifierMockup() {
-  const [selectedCategory, setSelectedCategory] = useState<'Work' | 'Spam' | 'Newsletter' | 'Urgent'>('Work');
+  const [selectedPriority, setSelectedPriority] = useState<'High' | 'Medium' | 'Low'>('High');
 
   const emails = [
     {
       id: 1,
       sender: 'hr@techcorp.io',
-      subject: 'Interview Schedule: Software Engineering Internship',
-      category: 'Work' as const,
-      confidence: 99.4,
-      tokens: ['interview', 'schedule', 'software', 'engineering', 'internship', 'python'],
+      subject: 'URGENT: Internship Interview Confirmation Required Today',
+      priority: 'High' as const,
+      score: '0.94',
+      tokens: ['urgent', 'interview', 'confirmation', 'required', 'today'],
     },
     {
       id: 2,
-      sender: 'deals@unknown-mailer.com',
-      subject: 'Claim your immediate $1,000 gift voucher right now!',
-      category: 'Spam' as const,
-      confidence: 98.7,
-      tokens: ['claim', 'immediate', 'voucher', 'prize', 'winner', 'click'],
+      sender: 'team@university.edu',
+      subject: 'Project Review Schedule & Sprint Feedback Notes',
+      priority: 'Medium' as const,
+      score: '0.78',
+      tokens: ['project', 'review', 'schedule', 'sprint', 'feedback'],
     },
     {
       id: 3,
-      sender: 'updates@ai-weekly.org',
-      subject: 'Issue #142: Advances in Transformer Architectures & NLP',
-      category: 'Newsletter' as const,
-      confidence: 96.2,
-      tokens: ['advances', 'transformer', 'nlp', 'machine-learning', 'weekly'],
-    },
-    {
-      id: 4,
-      sender: 'mentor@university.edu',
-      subject: 'CRITICAL: Project repository submission deadline tonight',
-      category: 'Urgent' as const,
-      confidence: 97.9,
-      tokens: ['critical', 'project', 'deadline', 'tonight', 'submission'],
+      sender: 'digest@ai-weekly.org',
+      subject: 'Monthly Newsletter: Curated ML & Data Science Reads',
+      priority: 'Low' as const,
+      score: '0.86',
+      tokens: ['monthly', 'newsletter', 'digest', 'curated', 'reads'],
     },
   ];
 
-  const activeEmail = emails.find((e) => e.category === selectedCategory) || emails[0];
+  const activeEmail = emails.find((e) => e.priority === selectedPriority) || emails[0];
 
   return (
-    <div className="space-y-4 font-mono text-xs">
-      {/* Category Tabs */}
+    <div className="space-y-3.5 font-mono text-xs">
+      {/* Streamlit App Bar */}
+      <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#141414] border border-[#2b2b2b] text-[10px]">
+        <span className="text-[#f4f2ee] font-semibold">Streamlit · Priority Classifier</span>
+        <span className="px-2 py-0.5 rounded bg-[#14532d] text-[#86efac] font-bold">
+          MODEL ACC: 81%
+        </span>
+      </div>
+
+      {/* Priority Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-        {(['Work', 'Spam', 'Newsletter', 'Urgent'] as const).map((cat) => (
+        {(['High', 'Medium', 'Low'] as const).map((level) => (
           <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider transition-colors ${
-              selectedCategory === cat
+            key={level}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedPriority(level);
+            }}
+            className={`px-3 py-1 rounded-md text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+              selectedPriority === level
                 ? 'bg-white text-[#0d0d0d] font-bold'
                 : 'bg-[#1a1a1a] text-[#a9a6a0] hover:text-white'
             }`}
           >
-            {cat}
+            {level} Priority
           </button>
         ))}
       </div>
@@ -349,8 +352,8 @@ function EmailClassifierMockup() {
           <span className="text-[10px] text-[#77756f] truncate">
             FROM: {activeEmail.sender}
           </span>
-          <span className="px-2 py-0.5 rounded text-[9px] bg-white/10 text-white font-bold">
-            CONFIDENCE: {activeEmail.confidence}%
+          <span className="px-2 py-0.5 rounded text-[9px] bg-white/10 text-white font-bold shrink-0">
+            LOGREG P: {activeEmail.score}
           </span>
         </div>
 
@@ -358,10 +361,10 @@ function EmailClassifierMockup() {
           {activeEmail.subject}
         </p>
 
-        {/* NLP Token Extraction Pipeline */}
+        {/* TF-IDF Token Extraction Pipeline */}
         <div>
           <span className="text-[9px] text-[#77756f] uppercase block mb-1">
-            NLP Vectorized Tokens:
+            TF-IDF Weighted Tokens:
           </span>
           <div className="flex flex-wrap gap-1">
             {activeEmail.tokens.map((token, tIdx) => (
@@ -379,63 +382,84 @@ function EmailClassifierMockup() {
   );
 }
 
-// 2. Grayscale Interactive Mockup for Library Management System
-function LibraryConsoleMockup() {
-  const [search, setSearch] = useState('');
+// 2. Grayscale Interactive Mockup for MedTrack (Java Swing + JDBC + MariaDB + FEFO)
+function MedTrackMockup() {
+  const [view, setView] = useState<'all' | 'fefo' | 'alerts'>('fefo');
 
-  const books = [
-    { id: 101, title: 'The C Programming Language', author: 'Kernighan & Ritchie', status: 'AVAILABLE', year: 1988 },
-    { id: 102, title: 'Introduction to Algorithms (CLRS)', author: 'Cormen et al.', status: 'ISSUED', year: 2009 },
-    { id: 103, title: 'Data Structures and Algorithms', author: 'A. Aho', status: 'AVAILABLE', year: 1983 },
-    { id: 104, title: 'Clean Code: Agile Craftsmanship', author: 'Robert C. Martin', status: 'ISSUED', year: 2008 },
+  const batches = [
+    { batch: 'B-204', name: 'Amoxicillin 500mg', expiry: '2026-12-28', qty: 14, alert: 'LOW STOCK' },
+    { batch: 'B-189', name: 'Paracetamol 650mg', expiry: '2027-01-15', qty: 42, alert: 'FEFO NEXT' },
+    { batch: 'B-312', name: 'Cetirizine 10mg', expiry: '2027-03-04', qty: 8, alert: 'LOW STOCK' },
+    { batch: 'B-401', name: 'Azithromycin 250mg', expiry: '2027-08-20', qty: 110, alert: 'OPTIMAL' },
   ];
 
-  const filteredBooks = books.filter(
-    (b) =>
-      b.title.toLowerCase().includes(search.toLowerCase()) ||
-      b.author.toLowerCase().includes(search.toLowerCase())
-  );
+  const visibleBatches =
+    view === 'alerts'
+      ? batches.filter((b) => b.qty < 20)
+      : view === 'fefo'
+      ? [...batches].sort((a, b) => a.expiry.localeCompare(b.expiry))
+      : batches;
 
   return (
     <div className="space-y-3 font-mono text-xs">
-      {/* Console Input Bar */}
-      <div className="flex items-center gap-2 p-2 rounded-lg bg-[#141414] border border-[#2b2b2b]">
-        <span className="text-[#10b981] font-bold">&gt;</span>
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Type to filter catalog (e.g. Algorithms)..."
-          className="w-full bg-transparent text-[#f4f2ee] placeholder-[#555] text-xs focus:outline-none"
-        />
+      {/* Mode Switcher */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          {[
+            { id: 'fefo' as const, label: 'FEFO Order' },
+            { id: 'alerts' as const, label: 'Low Stock' },
+            { id: 'all' as const, label: 'All Batches' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setView(tab.id);
+              }}
+              className={`px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                view === tab.id
+                  ? 'bg-white text-[#0d0d0d] font-bold'
+                  : 'bg-[#1a1a1a] text-[#a9a6a0] hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <span className="text-[9px] text-[#77756f] hidden sm:inline">JDBC · MariaDB</span>
       </div>
 
-      {/* Terminal Book Records Table */}
+      {/* Batch & Expiry Table */}
       <div className="border border-[#222] rounded-lg overflow-hidden bg-[#111]">
         <table className="w-full text-[10px] text-left">
           <thead className="bg-[#1a1a1a] text-[#77756f] border-b border-[#222]">
             <tr>
-              <th className="p-2">ID</th>
-              <th className="p-2">BOOK TITLE</th>
+              <th className="p-2">BATCH</th>
+              <th className="p-2">MEDICINE</th>
+              <th className="p-2">EXPIRY</th>
               <th className="p-2">STATUS</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#1e1e1e]">
-            {filteredBooks.map((book) => (
-              <tr key={book.id} className="hover:bg-[#181818] transition-colors">
-                <td className="p-2 text-[#a9a6a0]">#{book.id}</td>
-                <td className="p-2 text-[#f4f2ee] font-medium truncate max-w-[140px]">
-                  {book.title}
+            {visibleBatches.map((item) => (
+              <tr key={item.batch} className="hover:bg-[#181818] transition-colors">
+                <td className="p-2 text-[#a9a6a0]">{item.batch}</td>
+                <td className="p-2 text-[#f4f2ee] font-medium truncate max-w-[125px]">
+                  {item.name}
                 </td>
+                <td className="p-2 text-[#a9a6a0] tabular-nums">{item.expiry}</td>
                 <td className="p-2">
                   <span
                     className={`px-1.5 py-0.5 rounded text-[8px] font-bold ${
-                      book.status === 'AVAILABLE'
-                        ? 'bg-[#14532d] text-[#86efac]'
-                        : 'bg-[#262626] text-[#a9a6a0]'
+                      item.alert === 'LOW STOCK'
+                        ? 'bg-[#7f1d1d] text-[#fecaca]'
+                        : item.alert === 'FEFO NEXT'
+                        ? 'bg-[#78350f] text-[#fde68a]'
+                        : 'bg-[#14532d] text-[#86efac]'
                     }`}
                   >
-                    {book.status}
+                    {item.alert} ({item.qty})
                   </span>
                 </td>
               </tr>
@@ -444,85 +468,124 @@ function LibraryConsoleMockup() {
         </table>
       </div>
 
-      {/* Struct Definition Code Snippet */}
-      <div className="p-2 rounded bg-[#161616] text-[9px] text-[#77756f] border border-[#262626]">
-        <code>struct Book &#123; int id; char title[64]; int isIssued; &#125;;</code>
+      {/* Purchase & Sale Tracking Footer */}
+      <div className="p-2 rounded bg-[#161616] text-[9px] text-[#77756f] border border-[#262626] flex items-center justify-between">
+        <span>ALLOCATION: First-Expired, First-Out (FEFO)</span>
+        <span className="text-[#a9a6a0]">PURCHASE &amp; SALE LOG ACTIVE</span>
       </div>
     </div>
   );
 }
 
-// 3. Grayscale Interactive Mockup for Instruction Set Simulator (C++ & Computer Architecture)
-function InstructionSimulatorMockup() {
-  const [arch, setArch] = useState<'3-addr' | '2-addr' | '1-addr' | '0-addr'>('3-addr');
+// 3. Grayscale Interactive Mockup for ALLOY – AI Creator Marketplace
+function AlloyMarketplaceMockup() {
+  const [activeTab, setActiveTab] = useState<'creators' | 'briefs'>('creators');
 
-  const instructions: Record<string, { code: string; count: number; desc: string }> = {
-    '3-addr': {
-      code: `ADD  R1, A, B    ; R1 <- A + B\nSUB  R2, C, D    ; R2 <- C - D\nMUL  X, R1, R2   ; X  <- R1 * R2`,
-      count: 3,
-      desc: '3-Address: Minimal instruction count, requires multi-register hardware',
+  const creators = [
+    {
+      handle: '@synth.studio',
+      specialty: 'AI Video & Motion',
+      match: '96% Match',
+      deliverable: 'Product Launch Reels · Gen-AI',
     },
-    '2-addr': {
-      code: `MOV  R1, A       ; R1 <- A\nADD  R1, B       ; R1 <- R1 + B\nMOV  R2, C       ; R2 <- C\nSUB  R2, D       ; R2 <- R2 - D\nMUL  R1, R2      ; R1 <- R1 * R2\nMOV  X, R1       ; X  <- R1`,
-      count: 6,
-      desc: '2-Address: Balanced register transfer, register holds running result',
+    {
+      handle: '@prompt.craft',
+      specialty: 'Brand Visual Systems',
+      match: '92% Match',
+      deliverable: 'Campaign Keyframes · Ad Sets',
     },
-    '1-addr': {
-      code: `LOAD C           ; AC <- C\nSUB  D           ; AC <- AC - D\nSTORE T          ; T  <- AC\nLOAD A           ; AC <- A\nADD  B           ; AC <- AC + B\nMUL  T           ; AC <- AC * T\nSTORE X          ; X  <- AC`,
-      count: 7,
-      desc: '1-Address: Accumulator architecture, implicit operand in AC register',
-    },
-    '0-addr': {
-      code: `PUSH A           ; Stack <- A\nPUSH B           ; Stack <- B\nADD              ; Stack <- (A + B)\nPUSH C           ; Stack <- C\nPUSH D           ; Stack <- D\nSUB              ; Stack <- (C - D)\nMUL              ; Stack <- (A + B) * (C - D)\nPOP  X           ; X     <- Top of Stack`,
-      count: 8,
-      desc: '0-Address: Stack-based architecture, operands implicitly on stack top',
-    },
-  };
+  ];
 
-  const active = instructions[arch];
+  const briefs = [
+    {
+      brand: 'D2C Tech Launch',
+      scope: '3x AI Product Teasers',
+      status: 'OPEN BRIEF',
+    },
+    {
+      brand: 'Creative Agency Q1',
+      scope: 'Creator Retainer · AI Content',
+      status: 'MATCHING',
+    },
+  ];
 
   return (
     <div className="space-y-3 font-mono text-xs">
-      {/* Expression Preview Bar */}
-      <div className="p-2.5 rounded-lg bg-[#141414] border border-[#2b2b2b] flex items-center justify-between gap-2 text-[11px]">
-        <span className="text-[#77756f]">EXPR:</span>
-        <span className="text-[#f4f2ee] font-bold tracking-wider">(A + B) * (C - D)</span>
-        <span className="text-[#a9a6a0] text-[9px] bg-[#222] px-2 py-0.5 rounded">
-          POSTFIX: A B + C D - *
-        </span>
-      </div>
-
-      {/* Architecture Selector Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-        {[
-          { id: '3-addr' as const, label: '3-Address' },
-          { id: '2-addr' as const, label: '2-Address' },
-          { id: '1-addr' as const, label: '1-Address (AC)' },
-          { id: '0-addr' as const, label: '0-Address (Stack)' },
-        ].map((tab) => (
+      {/* Header & Tabs */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
           <button
-            key={tab.id}
-            onClick={() => setArch(tab.id)}
-            className={`px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider transition-colors ${
-              arch === tab.id
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveTab('creators');
+            }}
+            className={`px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+              activeTab === 'creators'
                 ? 'bg-white text-[#0d0d0d] font-bold'
                 : 'bg-[#1a1a1a] text-[#a9a6a0] hover:text-white'
             }`}
           >
-            {tab.label}
+            AI Creators
           </button>
-        ))}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveTab('briefs');
+            }}
+            className={`px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+              activeTab === 'briefs'
+                ? 'bg-white text-[#0d0d0d] font-bold'
+                : 'bg-[#1a1a1a] text-[#a9a6a0] hover:text-white'
+            }`}
+          >
+            Brand Briefs
+          </button>
+        </div>
+        <span className="text-[9px] text-[#77756f]">TEAM PILRS</span>
       </div>
 
-      {/* Assembly Instruction Stream Output */}
-      <div className="p-3 rounded-lg bg-[#111] border border-[#222] text-[#86efac] text-[10px] leading-relaxed overflow-x-auto">
-        <pre className="font-mono whitespace-pre">{active.code}</pre>
+      {/* Marketplace Cards */}
+      <div className="space-y-2">
+        {activeTab === 'creators'
+          ? creators.map((creator) => (
+              <div
+                key={creator.handle}
+                className="p-3 rounded-xl bg-[#141414] border border-[#2b2b2b] flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[#f4f2ee] font-bold text-xs">{creator.handle}</span>
+                    <span className="text-[9px] text-[#77756f]">{creator.specialty}</span>
+                  </div>
+                  <p className="text-[10px] text-[#a9a6a0] mt-1 truncate">{creator.deliverable}</p>
+                </div>
+                <span className="px-2 py-0.5 rounded bg-white/10 text-white text-[9px] font-bold shrink-0">
+                  {creator.match}
+                </span>
+              </div>
+            ))
+          : briefs.map((brief) => (
+              <div
+                key={brief.brand}
+                className="p-3 rounded-xl bg-[#141414] border border-[#2b2b2b] flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <span className="text-[#f4f2ee] font-bold text-xs block">{brief.brand}</span>
+                  <p className="text-[10px] text-[#a9a6a0] mt-1 truncate">{brief.scope}</p>
+                </div>
+                <span className="px-2 py-0.5 rounded bg-[#14532d] text-[#86efac] text-[9px] font-bold shrink-0">
+                  {brief.status}
+                </span>
+              </div>
+            ))}
       </div>
 
-      {/* Efficiency Comparison Stats */}
+      {/* Prototype Status Strip */}
       <div className="flex items-center justify-between text-[9px] text-[#77756f] border-t border-[#262626] pt-2">
-        <span>{active.desc}</span>
-        <span className="text-[#f4f2ee] font-bold">TOTAL: {active.count} INSTRUCTIONS</span>
+        <span>AI-Assisted Creator ↔ Brand Discovery</span>
+        <span className="text-[#f4f2ee] font-bold">PROTOTYPE v1</span>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { PROFILE } from '@/lib/data';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
@@ -78,10 +77,10 @@ export function About() {
   }, [prefersReduced]);
 
   const academicInterests = [
-    'Artificial Intelligence',
-    'Machine Learning',
+    'AI Engineering',
+    'Machine Learning & NLP',
     'Data Structures & Algorithms',
-    'Computer Organization & Architecture',
+    'Data Analysis & EDA',
     'Software Development',
   ];
 
@@ -147,13 +146,17 @@ export function About() {
                 </a>
               )}
 
-              <Link
-                href="/coa"
-                className="btn-pill-secondary text-xs !py-2.5 !px-5"
-              >
-                <span>COA Lab</span>
-                <span className="ml-1 text-[11px]">↗</span>
-              </Link>
+              {PROFILE.leetcode && (
+                <a
+                  href={PROFILE.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-pill-secondary text-xs !py-2.5 !px-5"
+                >
+                  <span>LeetCode</span>
+                  <span className="ml-1 text-[11px]">↗</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -317,7 +320,7 @@ export function About() {
 
                       <div>
                         <span className="text-[9px] font-mono uppercase text-[#77756f] block">Certifications</span>
-                        <p className="text-[#a9a6a0]">Microsoft Azure AZ-900 & AI-900</p>
+                        <p className="text-[#a9a6a0]">Azure AZ-900, AI-900 &amp; DP-900</p>
                       </div>
                     </div>
                   </div>
@@ -376,7 +379,16 @@ export function About() {
                     Hackathons
                   </dt>
                   <dd className="font-medium text-[#0d0d0d] text-right">
-                    6 Competitions &amp; Ideathons
+                    4 Finalist &amp; Podium Finishes
+                  </dd>
+                </div>
+
+                <div className="pt-3 flex items-baseline justify-between gap-4">
+                  <dt className="font-mono text-xs text-[#77756f] uppercase tracking-wider">
+                    LeetCode
+                  </dt>
+                  <dd className="font-medium text-[#0d0d0d] text-right">
+                    200+ Problems Solved
                   </dd>
                 </div>
 
@@ -464,7 +476,7 @@ export function About() {
 
               <div className="relative pl-4 border-l-2 border-[#0d0d0d]/20 py-1">
                 <p className="text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-                  I want to grow into an engineer who builds practical AI-driven software, not just models that work in a notebook. Over the next few years I plan to go deeper into machine learning, strengthen my problem-solving and system fundamentals, and take on internships where I can learn how real products get built. Longer term, I&apos;d like to work on AI systems that solve real problems, and keep learning how things work underneath, from algorithms down to the hardware.
+                  I want to grow into an engineer who builds reliable, practical AI-driven software—from data preprocessing and machine learning pipelines to usable full-stack applications. Over the coming years, I aim to deepen my foundations in AI engineering, data analysis, and algorithmic problem-solving, while collaborating on real-world products through internships, hackathons, and rapid prototyping.
                 </p>
               </div>
             </div>

@@ -4,7 +4,7 @@ import { Skills } from '@/components/sections/Skills';
 export const metadata: Metadata = {
   title: 'Skills & Stack',
   description:
-    'The periodic table of technical competencies: C, C++, Python, SQL, Machine Learning, NLP, Data Structures, Microsoft Azure, and Git.',
+    'The periodic table of technical competencies: Python, Java, C++, C, SQL, HTML, Machine Learning, NLP, Data Analysis, Scikit-learn, Streamlit, MariaDB, Microsoft Azure, Git, and n8n.',
 };
 
 export default function SkillsPage() {

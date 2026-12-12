@@ -11,6 +11,7 @@ interface MetricPlaceholderProps {
   metric?: string;
   numericTarget?: number;
   suffix?: string;
+  badges?: string[];
   isActive: boolean;
   prefersReduced: boolean;
 }
@@ -23,6 +24,7 @@ export function MetricPlaceholder({
   metric,
   numericTarget,
   suffix,
+  badges,
   isActive,
   prefersReduced,
 }: MetricPlaceholderProps) {
@@ -30,28 +32,25 @@ export function MetricPlaceholder({
   let primaryValue = '';
   let subLabel = '';
 
-  if (metric) {
-    primaryValue = metric + (suffix ? ` ${suffix}` : '');
-    subLabel = 'Verified Standing';
+  if (label.includes('HacXLerate')) {
+    primaryValue = 'Top 1%';
+    subLabel = 'Grand Finalist · ~800 Teams';
+  } else if (label.includes('LeetCode')) {
+    primaryValue = '200+';
+    subLabel = 'Problems Solved';
+  } else if (metric) {
+    primaryValue = metric;
+    subLabel = suffix ? suffix.trim() : 'Verified Standing';
   } else if (numericTarget !== undefined) {
     primaryValue = `${numericTarget}${suffix || ''}`;
     subLabel = 'Verified Metric';
   } else {
-    // Elegant milestone typography for competitive rounds without raw numeric scores
-    if (label.includes('Tekathon') || label.includes('SIH')) {
-      primaryValue = 'PPT Round';
-      subLabel = '';
-    } else if (label.includes('PSB') || label.includes('IDEA')) {
-      primaryValue = 'IDEA 2.0';
-      subLabel = 'AI-CSPARC Innovation';
-    } else if (label.includes('HERizon')) {
-      primaryValue = 'HERizon 1.0';
-      subLabel = 'Women in Tech Hackathon';
-    } else {
-      primaryValue = platform;
-      subLabel = 'Official Contender';
-    }
+    primaryValue = platform;
+    subLabel = 'Official Contender';
   }
+
+  const displayBadges =
+    badges && badges.length > 0 ? badges : ['Verified Milestone', 'Résumé 2026'];
 
   return (
     <div
@@ -122,12 +121,14 @@ export function MetricPlaceholder({
 
       {/* Structural milestone badges row mirroring the gallery thumbnail strip */}
       <div className="flex items-center gap-2 mt-2.5 font-mono text-[10px] text-[#77756f]">
-        <span className="px-2.5 py-1 rounded-md bg-[#eae8e3]/70 border border-[rgba(13,13,13,0.08)]">
-          Official Track
-        </span>
-        <span className="px-2.5 py-1 rounded-md bg-[#eae8e3]/70 border border-[rgba(13,13,13,0.08)]">
-          National Level
-        </span>
+        {displayBadges.map((badge) => (
+          <span
+            key={badge}
+            className="px-2.5 py-1 rounded-md bg-[#eae8e3]/70 border border-[rgba(13,13,13,0.08)]"
+          >
+            {badge}
+          </span>
+        ))}
       </div>
     </div>
   );

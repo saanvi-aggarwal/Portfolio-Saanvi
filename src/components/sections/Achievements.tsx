@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { ACHIEVEMENTS, type AchievementItem } from '@/lib/data';
+import { ACHIEVEMENTS } from '@/lib/data';
 import { TechLogo } from '@/components/ui/TechLogo';
 import { useInView, usePrefersReducedMotion } from '@/lib/hooks';
 import { AchievementGallery } from '@/components/achievements/AchievementGallery';
@@ -169,7 +169,7 @@ export function Achievements() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <div className="rv mb-3">
-              <span className="mono-tag">06 — Track Record</span>
+              <span className="mono-tag">05 — Track Record</span>
             </div>
             <h2 className="heading-primary text-3xl sm:text-5xl lg:text-6xl">
               Achievements &amp; <span className="heading-accent">metrics.</span>
@@ -331,6 +331,7 @@ export function Achievements() {
                       metric={item.metric}
                       numericTarget={item.numericTarget}
                       suffix={item.suffix}
+                      badges={item.badges}
                       isActive={isActive}
                       prefersReduced={prefersReduced}
                     />
@@ -339,7 +340,7 @@ export function Achievements() {
 
                 {/* 3. Bottom Footer: Verified Metric (pinned cleanly at bottom) */}
                 <div className="pt-3.5 border-t border-[rgba(13,13,13,0.08)] mt-auto">
-                  {hasImages && index < 3 && item.numericTarget !== undefined ? (
+                  {hasImages && item.numericTarget !== undefined ? (
                     /* Image cards show animated count-up in the footer */
                     <div className="flex items-end justify-between gap-3">
                       <div>
@@ -353,6 +354,7 @@ export function Achievements() {
                       <div className="text-right">
                         <AnimatedMetric
                           target={item.numericTarget}
+                          prefix={item.prefix}
                           suffix={item.suffix}
                           start={isSectionInView || prefersReduced}
                         />
@@ -366,7 +368,7 @@ export function Achievements() {
                           Verified Standing
                         </span>
                         <span className="text-[11px] font-mono text-[#a9a6a0]">
-                          Official Entry
+                          Official Result
                         </span>
                       </div>
                       <div className="text-right flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold text-[#0d0d0d]">
@@ -375,7 +377,7 @@ export function Achievements() {
                           style={{ backgroundColor: item.brandColor }}
                         />
                         <span>
-                          {item.metric || (index === 3 ? 'PPT Stage' : index === 4 ? 'IDEA 2.0' : 'Finalist')}
+                          {item.metric ? `${item.metric}${item.suffix ? ` ${item.suffix}` : ''}` : 'Finalist'}
                         </span>
                       </div>
                     </div>
@@ -434,10 +436,12 @@ export function Achievements() {
 // EaseOutQuart 1.4s count-up subcomponent
 function AnimatedMetric({
   target,
+  prefix = '',
   suffix = '',
   start = false,
 }: {
   target: number;
+  prefix?: string;
   suffix?: string;
   start?: boolean;
 }) {
@@ -471,7 +475,12 @@ function AnimatedMetric({
   }, [target, start]);
 
   return (
-    <div className="flex items-baseline justify-end gap-1.5 font-mono">
+    <div className="flex items-baseline justify-end gap-1 font-mono">
+      {prefix && (
+        <span className="text-xs sm:text-sm font-semibold text-[#55534e]">
+          {prefix}
+        </span>
+      )}
       <span className="text-2xl sm:text-3xl font-extrabold text-[#0d0d0d] tracking-tight">
         {val}
       </span>

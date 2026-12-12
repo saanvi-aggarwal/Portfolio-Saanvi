@@ -4,7 +4,7 @@ import { Work } from '@/components/sections/Work';
 export const metadata: Metadata = {
   title: 'Work & Projects',
   description:
-    'Featured software engineering projects: AI Email Classifier (Machine Learning & NLP) and Library Management System (C & Data Structures).',
+    'Featured software and AI projects: AI Email Priority Classifier (Python, ML, NLP), MedTrack (Java Swing, JDBC, MariaDB), and ALLOY – AI Creator Marketplace.',
 };
 
 export default function WorkPage() {

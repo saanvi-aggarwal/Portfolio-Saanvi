@@ -25,7 +25,7 @@ export function FloatingStatCards({ mousePos }: FloatingStatCardsProps) {
     // Count-up animation on load (easeOutQuart, 1.4s)
     if (prefersReduced) {
       setCgpaVal(PROFILE.cgpa);
-      setProblemsVal('150+');
+      setProblemsVal('200+');
       setProjectsVal(`0${PROJECTS.length}`);
       return () => clearTimeout(timer);
     }
@@ -33,7 +33,7 @@ export function FloatingStatCards({ mousePos }: FloatingStatCardsProps) {
     const duration = 1400;
     const startTime = performance.now();
     const targetCgpa = parseFloat(PROFILE.cgpa) || 9.37;
-    const targetProblems = 150;
+    const targetProblems = 200;
     const targetProjects = PROJECTS.length;
 
     let animId: number;
@@ -85,7 +85,7 @@ export function FloatingStatCards({ mousePos }: FloatingStatCardsProps) {
       id: 'problems',
       kicker: '02 · LEETCODE',
       value: problemsVal,
-      detail: 'Data Structures & Algorithms in C++',
+      detail: 'Algorithmic Problem Solving',
       desktopPosition: 'top-0 right-0 xl:right-4',
       depth: 0.05,
       animClass: 'animate-float-2',
@@ -95,7 +95,7 @@ export function FloatingStatCards({ mousePos }: FloatingStatCardsProps) {
       id: 'projects',
       kicker: '03 · SYSTEMS',
       value: projectsVal,
-      detail: 'ML Classifier, Library OS & CPU Simulator',
+      detail: 'Email Classifier, MedTrack & ALLOY',
       desktopPosition: 'bottom-0 left-0 xl:left-4',
       depth: -0.055,
       animClass: 'animate-float-3',

@@ -40,7 +40,7 @@ export function Certifications() {
           {/* Left: Sticky Heading & Count Line */}
           <div className="lg:sticky lg:top-32 rv">
             <div className="mb-3">
-              <span className="mono-tag">04 — Professional credentials</span>
+              <span className="mono-tag">05.1 — Professional credentials</span>
             </div>
 
             <h2 className="heading-primary text-3xl sm:text-5xl lg:text-6xl mb-4">
@@ -48,7 +48,7 @@ export function Certifications() {
             </h2>
 
             <p className="text-sm sm:text-base text-[#3a3a3a] leading-relaxed mb-6 font-normal">
-              Validated industry certifications in cloud infrastructure, machine learning architectures, and artificial intelligence workloads.
+              Validated industry certifications in cloud infrastructure, data fundamentals, machine learning architectures, and artificial intelligence workloads.
             </p>
 
             {/* Credential summary pill */}
@@ -235,6 +235,11 @@ export function Certifications() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 border-t border-[rgba(13,13,13,0.08)] bg-[#fcfbf9]">
               <div className="flex items-center gap-2 font-mono text-xs text-[#77756f]">
                 <span>Official Microsoft Credential</span>
+                {activeCert.verificationCode && (
+                  <span className="text-[#0d0d0d] font-medium">
+                    · Verify: {activeCert.verificationCode}
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-3">

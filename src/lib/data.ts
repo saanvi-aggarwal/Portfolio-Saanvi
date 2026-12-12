@@ -61,7 +61,7 @@ export interface ProjectItem {
   technologies: string[];
   githubUrl: string;
   repoName: string;
-  mockupType: 'email-classifier' | 'library-management' | 'instruction-simulator';
+  mockupType: 'email-classifier' | 'medtrack' | 'alloy-marketplace';
 }
 
 export interface CertificationItem {
@@ -103,12 +103,14 @@ export interface AchievementItem {
   index: string;
   metric?: string;
   numericTarget?: number;
+  prefix?: string;
   suffix?: string;
   label: string;
   platform: string;
   logoKey: string;
   brandColor: string;
   detail: string;
+  badges?: string[];
   images?: string[];
   imageCaptions?: string[];
   imageType?: 'certificate' | 'photo';
@@ -121,7 +123,8 @@ export const PROFILE: Profile = {
   lastName: 'Aggarwal',
   initials: 'SA',
   role: 'Computer Science & Engineering (AI) Student',
-  displayRole: 'Computer Science and Engineering (AI) student with a passion for software development and Artificial Intelligence.',
+  displayRole:
+    'Computer Science and Engineering (AI) student interested in AI engineering and software development.',
   roleWordAccent: 'student',
   homeQuote: 'Building with curiosity, solving with logic, growing with every challenge.',
   email: 'saanviaggarwal62@gmail.com',
@@ -130,9 +133,9 @@ export const PROFILE: Profile = {
   location: 'Chandigarh, India',
   timeZone: 'Asia/Kolkata',
   resumeSummary:
-    'Computer Science and Engineering (AI) student with a strong foundation in C++, Python, Data Structures and Algorithms, SQL, and Artificial Intelligence. Interested in software development and AI, with hands-on experience building AI-driven applications and solving real-world problems.',
+    'Computer Science and Engineering (AI) student with a foundation in Python, Java, C++, Data Structures and Algorithms, Machine Learning and Data Analysis. Interested in AI engineering and software development, with experience in academic projects, AI-assisted prototyping and collaborative problem-solving.',
   shortBio:
-    'Interested in software development and AI, with hands-on experience building AI-driven applications and solving real-world problems.',
+    'Interested in AI engineering and software development, with experience in academic projects, AI-assisted prototyping and collaborative problem-solving.',
   github: 'https://github.com/saanvi-aggarwal',
   linkedin: 'https://www.linkedin.com/in/saanvi-aggarwal019/',
   leetcode: 'https://leetcode.com/u/Saanvi-Aggarwal/',
@@ -154,66 +157,6 @@ export const PROFILE: Profile = {
   interests: ['Writing', 'Dancing', 'Travelling'],
 };
 
-export interface AssignmentItem {
-  id: string;
-  title: string;
-  subject: string;
-  description: string;
-  file: string;
-  date?: string;
-  topics?: string[];
-}
-
-export interface CaseStudyData {
-  id: string;
-  title: string;
-  course: string;
-  institution: string;
-  studentName: string;
-  uid: string;
-  classSection: string;
-  scenario: string;
-  problemStatement: string;
-  instruction: string;
-  given: {
-    r1Dec: number;
-    r1Bin: string;
-    r2Dec: number;
-    r2Bin: string;
-    r3Dec: number;
-    r3Bin: string;
-  };
-  pdfPath: string;
-  docxPath: string;
-  diagramPath: string;
-}
-
-export const COA_CASE_STUDY: CaseStudyData = {
-  id: 'coa-case-study',
-  title: 'CPU Instruction Cycle & Architecture Trace',
-  course: 'Computer Organisation and Architecture',
-  institution: 'University Institute of Engineering (UIE)',
-  studentName: 'Saanvi Aggarwal',
-  uid: '25BAI10045',
-  classSection: '25BAI-601',
-  scenario:
-    'A student runs a program that evaluates A = B + C, where B = 12 and C = 8. The CPU fetches, decodes, and executes the relevant machine instructions.',
-  problemStatement:
-    'Trace the operation of registers, ALU, control unit, and program counter during an addition instruction.',
-  instruction: 'ADD R3, R1, R2',
-  given: {
-    r1Dec: 12,
-    r1Bin: '0000 1100',
-    r2Dec: 8,
-    r2Bin: '0000 1000',
-    r3Dec: 20,
-    r3Bin: '0001 0100',
-  },
-  pdfPath: '/coa/case-study/case-study.pdf',
-  docxPath: '/coa/case-study/Case-Study.docx',
-  diagramPath: '/coa/case-study/image2.jpeg',
-};
-
 export const NAV: NavItem[] = [
   { id: 'home', label: 'Home', index: '00', href: '/' },
   { id: 'about', label: 'About', index: '01', href: '/about' },
@@ -221,34 +164,11 @@ export const NAV: NavItem[] = [
   { id: 'work', label: 'Work', index: '03', href: '/work' },
   { id: 'education', label: 'Education', index: '04', href: '/education' },
   { id: 'achievements', label: 'Achievements', index: '05', href: '/achievements' },
-  { id: 'coa', label: 'COA', index: '06', href: '/coa' },
-  { id: 'contact', label: 'Contact', index: '07', href: '/contact' },
-];
-
-export const ASSIGNMENTS: AssignmentItem[] = [
-  {
-    id: 'coa-assignment-1',
-    title: 'COA Assignment 1',
-    subject: 'Computer Organization & Architecture',
-    description:
-      'Foundations of computer organization spanning single-board computing, cloud data center infrastructure, processor microarchitectures, and hardware acceleration across CPUs, GPUs, and TPUs.',
-    file: '/assignments/coa-assignment-1.pdf',
-    topics: [
-      'Raspberry Pi SBC',
-      'AI Summit & Yotta Data Centers',
-      'Intel Core i5-1334U Specs',
-      'Hardware Acceleration (CPU vs GPU vs TPU)',
-      'Turing Award in Architecture',
-      'Stampeding Herd Problem',
-      'Intel & AMD Foundations',
-      'General Register Organization',
-    ],
-  },
+  { id: 'contact', label: 'Contact', index: '06', href: '/contact' },
 ];
 
 export function getNextRoute(pathname: string): { label: string; href: string } {
-  const normalizedPath = pathname.startsWith('/coa') ? '/coa' : pathname;
-  const currentIndex = NAV.findIndex((item) => item.href === normalizedPath);
+  const currentIndex = NAV.findIndex((item) => item.href === pathname);
   if (currentIndex === -1 || currentIndex === NAV.length - 1) {
     return { label: NAV[1].label, href: NAV[1].href };
   }
@@ -258,34 +178,34 @@ export function getNextRoute(pathname: string): { label: string; href: string } 
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    name: 'Technical Competencies',
-    skills: ['C', 'C++', 'Python', 'SQL', 'Java'],
+    name: 'Programming & Markup Languages',
+    skills: ['C', 'C++', 'Python', 'Java', 'SQL', 'HTML'],
   },
   {
     name: 'Core Concepts',
     skills: [
       'Data Structures and Algorithms (DSA)',
       'Object-Oriented Programming (OOP)',
+      'Database Management Systems (DBMS)',
+    ],
+  },
+  {
+    name: 'AI & Data Analysis',
+    skills: [
       'Machine Learning',
       'Natural Language Processing (NLP)',
-      'Database Management Systems',
-      'Computer Organization & Architecture',
+      'Exploratory Data Analysis (EDA)',
+      'Data Preprocessing',
+      'Data Visualization',
     ],
+  },
+  {
+    name: 'Libraries & Frameworks',
+    skills: ['NumPy', 'Pandas', 'Matplotlib', 'Scikit-learn', 'Streamlit'],
   },
   {
     name: 'Tools & Platforms',
-    skills: ['MySQL', 'Microsoft Azure', 'Git', 'GitHub', 'Workflow Automation'],
-  },
-  {
-    name: 'Interpersonal Skills',
-    skills: [
-      'Leadership',
-      'Critical Thinking',
-      'Quick Learner',
-      'Goal-Oriented',
-      'Collaboration',
-      'Adaptability',
-    ],
+    skills: ['MariaDB', 'MySQL', 'Microsoft Azure', 'Git', 'GitHub', 'Jupyter Notebook', 'n8n'],
   },
 ];
 
@@ -297,68 +217,75 @@ export const SKILLS: SkillItem[] = [
     family: 'Languages',
     isBrand: true,
     logoKey: 'python',
-    description: 'Applied in Machine Learning and NLP for text preprocessing and email classification algorithms.',
-    projects: ['AI Email Classifier'],
+    description:
+      'Applied across Machine Learning, NLP, and Data Analysis pipelines using NumPy, Pandas, Scikit-learn, and Streamlit.',
+    projects: ['AI Email Priority Classifier', 'Data Analysis & EDA'],
   },
   {
     atomicNumber: 2,
-    symbol: 'Cp',
-    name: 'C++',
-    family: 'Languages',
-    isBrand: true,
-    logoKey: 'cpp',
-    description: 'Used for STL stack-based CPU instruction simulation and high-performance algorithms.',
-    projects: ['Instruction Set Simulator', '150+ LeetCode Solutions'],
-  },
-  {
-    atomicNumber: 3,
-    symbol: 'C',
-    name: 'C',
-    family: 'Languages',
-    isBrand: true,
-    logoKey: 'c',
-    description: 'Used to implement core system functions, memory structures, dynamic arrays, and persistent file I/O.',
-    projects: ['Library Management System'],
-  },
-  {
-    atomicNumber: 4,
-    symbol: 'Sq',
-    name: 'SQL',
-    family: 'Languages',
-    isBrand: true,
-    logoKey: 'sql',
-    description: 'Relational query language used for database modeling, record querying, and data persistence.',
-    projects: ['Library Management System', 'Database Labs'],
-  },
-  {
-    atomicNumber: 5,
     symbol: 'Ja',
     name: 'Java',
     family: 'Languages',
     isBrand: true,
     logoKey: 'java',
-    description: 'Object-oriented programming language utilized for robust software engineering and modular application structures.',
-    projects: ['Object-Oriented Programming'],
+    description:
+      'Object-oriented desktop engineering with Java Swing and JDBC for inventory, batch, and expiry monitoring.',
+    projects: ['MedTrack – Medicine Expiry & Stock Monitoring'],
+  },
+  {
+    atomicNumber: 3,
+    symbol: 'Cp',
+    name: 'C++',
+    family: 'Languages',
+    isBrand: true,
+    logoKey: 'cpp',
+    description:
+      'Used for algorithmic problem solving, STL-powered data structures, and competitive programming.',
+    projects: ['200+ LeetCode Solutions', 'Data Structures & Algorithms'],
+  },
+  {
+    atomicNumber: 4,
+    symbol: 'C',
+    name: 'C',
+    family: 'Languages',
+    isBrand: true,
+    logoKey: 'c',
+    description:
+      'Foundational systems programming covering memory structures, pointers, arrays, structs, and file handling.',
+    projects: ['Core Programming Foundations'],
+  },
+  {
+    atomicNumber: 5,
+    symbol: 'Sq',
+    name: 'SQL',
+    family: 'Languages',
+    isBrand: true,
+    logoKey: 'sql',
+    description:
+      'Relational query language used for schema design, transactional querying, and inventory persistence.',
+    projects: ['MedTrack', 'Database Management Systems'],
   },
   {
     atomicNumber: 6,
+    symbol: 'Ht',
+    name: 'HTML',
+    family: 'Languages',
+    isBrand: false,
+    logoKey: 'oop',
+    description:
+      'Semantic web markup for structuring interfaces, prototypes, and interactive web applications.',
+    projects: ['ALLOY – AI Creator Marketplace', 'Web Prototyping'],
+  },
+  {
+    atomicNumber: 7,
     symbol: 'Ds',
     name: 'Data Structures & Algorithms',
     family: 'Concepts',
     isBrand: false,
     logoKey: 'dsa',
-    description: 'Deep problem-solving proficiency across stacks, queues, trees, graphs, and dynamic programming.',
-    projects: ['Instruction Set Simulator', '150+ LeetCode Solutions', 'Library Management System'],
-  },
-  {
-    atomicNumber: 7,
-    symbol: 'Ca',
-    name: 'Computer Architecture',
-    family: 'Concepts',
-    isBrand: false,
-    logoKey: 'dsa',
-    description: 'Instruction formats (3/2/1/0-address), accumulator cycles, stack machines, and operand evaluation mechanisms.',
-    projects: ['Instruction Set Simulator'],
+    description:
+      'Strong algorithmic problem-solving across arrays, trees, graphs, stacks, queues, and dynamic programming.',
+    projects: ['200+ LeetCode Solutions', 'MedTrack (FEFO Allocation)'],
   },
   {
     atomicNumber: 8,
@@ -367,205 +294,242 @@ export const SKILLS: SkillItem[] = [
     family: 'Concepts',
     isBrand: false,
     logoKey: 'oop',
-    description: 'Modular software design adhering to encapsulation, inheritance, polymorphism, and abstraction.',
-    projects: ['AI Email Classifier', 'Instruction Set Simulator'],
+    description:
+      'Modular software architecture applying encapsulation, inheritance, polymorphism, and abstraction.',
+    projects: ['MedTrack', 'AI Email Priority Classifier'],
   },
   {
     atomicNumber: 9,
-    symbol: 'Ml',
-    name: 'Machine Learning',
-    family: 'Concepts',
-    isBrand: false,
-    logoKey: 'ml',
-    description: 'Feature extraction, supervised learning model architectures, training, and predictive classification.',
-    projects: ['AI Email Classifier', 'SARTHI AI (Bharat Buildathon)'],
-  },
-  {
-    atomicNumber: 10,
-    symbol: 'Nl',
-    name: 'Natural Language Processing',
-    family: 'Concepts',
-    isBrand: false,
-    logoKey: 'nlp',
-    description: 'Text preprocessing, tokenization, stop-word elimination, vectorization, and semantics extraction.',
-    projects: ['AI Email Classifier'],
-  },
-  {
-    atomicNumber: 11,
     symbol: 'Db',
     name: 'Database Management Systems',
     family: 'Concepts',
     isBrand: false,
     logoKey: 'dbms',
-    description: 'Relational schemas, normalization, ACID properties, indexing, and transactional integrity.',
-    projects: ['Library Management System'],
+    description:
+      'Relational schemas, normalization, ACID transactions, batch tracking, and query optimization.',
+    projects: ['MedTrack', 'Azure DP-900'],
+  },
+  {
+    atomicNumber: 10,
+    symbol: 'Ml',
+    name: 'Machine Learning',
+    family: 'Concepts',
+    isBrand: false,
+    logoKey: 'ml',
+    description:
+      'Supervised classification, Logistic Regression, model evaluation, and Scikit-learn pipelines.',
+    projects: ['AI Email Priority Classifier', 'Azure AI-900'],
+  },
+  {
+    atomicNumber: 11,
+    symbol: 'Nl',
+    name: 'Natural Language Processing',
+    family: 'Concepts',
+    isBrand: false,
+    logoKey: 'nlp',
+    description:
+      'Text preprocessing, tokenization, TF-IDF vectorization, and automated priority classification.',
+    projects: ['AI Email Priority Classifier'],
   },
   {
     atomicNumber: 12,
+    symbol: 'Ed',
+    name: 'Data Analysis & EDA',
+    family: 'Concepts',
+    isBrand: false,
+    logoKey: 'ml',
+    description:
+      'Exploratory Data Analysis, data preprocessing, and visualization with NumPy, Pandas, and Matplotlib.',
+    projects: ['AI Email Priority Classifier', 'Jupyter Notebook Workflows'],
+  },
+  {
+    atomicNumber: 13,
+    symbol: 'Sk',
+    name: 'Scikit-learn & Streamlit',
+    family: 'Tools',
+    isBrand: false,
+    logoKey: 'ml',
+    description:
+      'Building end-to-end ML models with TF-IDF and Logistic Regression and shipping interactive Streamlit UIs.',
+    projects: ['AI Email Priority Classifier'],
+  },
+  {
+    atomicNumber: 14,
+    symbol: 'Np',
+    name: 'NumPy, Pandas & Matplotlib',
+    family: 'Tools',
+    isBrand: false,
+    logoKey: 'ml',
+    description:
+      'Numerical computation, tabular data manipulation, cleaning, and statistical visualization.',
+    projects: ['AI Email Priority Classifier', 'Exploratory Data Analysis'],
+  },
+  {
+    atomicNumber: 15,
+    symbol: 'Md',
+    name: 'MariaDB',
+    family: 'Databases',
+    isBrand: false,
+    logoKey: 'dbms',
+    description:
+      'Relational database engine powering batch management, expiry monitoring, and purchase/sale tracking via JDBC.',
+    projects: ['MedTrack – Medicine Expiry & Stock Monitoring'],
+  },
+  {
+    atomicNumber: 16,
     symbol: 'My',
     name: 'MySQL',
     family: 'Databases',
     isBrand: true,
     logoKey: 'mysql',
-    description: 'Open-source relational database management system for structured data storage.',
+    description:
+      'Open-source relational database management system for structured querying and schema modeling.',
     projects: ['Database Management Systems'],
   },
   {
-    atomicNumber: 13,
+    atomicNumber: 17,
     symbol: 'Az',
     name: 'Microsoft Azure',
     family: 'Cloud',
     isBrand: true,
     logoKey: 'azure',
-    description: 'Cloud infrastructure and AI fundamentals certified under Microsoft AZ-900 & AI-900 credentials.',
-    projects: ['AZ-900 Certification', 'AI-900 Certification'],
+    description:
+      'Triple-certified across Azure Fundamentals (AZ-900), Azure AI Fundamentals (AI-900), and Azure Data Fundamentals (DP-900).',
+    projects: ['AZ-900', 'AI-900', 'DP-900'],
   },
   {
-    atomicNumber: 14,
+    atomicNumber: 18,
     symbol: 'Gt',
     name: 'Git',
     family: 'Tools',
     isBrand: true,
     logoKey: 'git',
-    description: 'Distributed version control system for atomic commits, branching workflows, and code hygiene.',
-    projects: ['Instruction Set Simulator', 'AI Email Classifier', 'Library Management System'],
+    description:
+      'Distributed version control for atomic commits, branching, and collaborative development.',
+    projects: ['AI Email Priority Classifier', 'MedTrack', 'ALLOY'],
   },
   {
-    atomicNumber: 15,
+    atomicNumber: 19,
     symbol: 'Gh',
     name: 'GitHub',
     family: 'Tools',
     isBrand: true,
     logoKey: 'github',
-    description: 'Repository hosting, collaborative code reviews, remote tracking, and versioned releases.',
-    projects: ['Instruction Set Simulator', 'AI Email Classifier', 'Library Management System'],
+    description:
+      'Repository hosting, team collaboration, and versioned project delivery.',
+    projects: ['AI Email Priority Classifier', 'MedTrack', 'ALLOY'],
   },
   {
-    atomicNumber: 16,
-    symbol: 'Wa',
-    name: 'Workflow Automation',
+    atomicNumber: 20,
+    symbol: 'Jn',
+    name: 'Jupyter Notebook',
+    family: 'Tools',
+    isBrand: false,
+    logoKey: 'nlp',
+    description:
+      'Interactive notebook environment for exploratory data analysis, preprocessing, and model experimentation.',
+    projects: ['AI Email Priority Classifier', 'EDA & Prototyping'],
+  },
+  {
+    atomicNumber: 21,
+    symbol: 'N8',
+    name: 'n8n & Automation',
     family: 'Tools',
     isBrand: false,
     logoKey: 'automation',
-    description: 'Orchestrating repetitive pipelines and streamlining operational engineering workflows.',
-    projects: ['AI-Driven Systems'],
+    description:
+      'Workflow automation and AI-assisted prototyping to connect APIs and streamline operational pipelines.',
+    projects: ['ALLOY – AI Creator Marketplace', 'Workflow Automation'],
   },
   {
-    atomicNumber: 17,
+    atomicNumber: 22,
     symbol: 'Ld',
     name: 'Leadership',
     family: 'Interpersonal',
     isBrand: false,
     logoKey: 'leadership',
-    description: 'Leading project teams during collegiate hackathons and coordinating technical initiatives.',
-    projects: ['Bharat Buildathon (1st Runner-Up)', 'ByteBuild 1.0 (Top 10)', 'HERizon 1.0'],
+    description:
+      'Leading hackathon teams and coordinating product ideation, execution, and final pitches.',
+    projects: ['HacXLerate 2026 (Team PILRS)', 'Bharat Buildathon', 'ByteBuild 1.0'],
   },
   {
-    atomicNumber: 18,
+    atomicNumber: 23,
     symbol: 'Ct',
     name: 'Critical Thinking',
     family: 'Interpersonal',
     isBrand: false,
     logoKey: 'critical-thinking',
-    description: 'Evaluating edge cases and algorithm efficiencies under stringent time/space bounds.',
-    projects: ['Instruction Set Simulator', '150+ LeetCode Solutions'],
+    description:
+      'Evaluating algorithmic trade-offs, edge cases, and practical system constraints under deadlines.',
+    projects: ['200+ LeetCode Solutions', 'MedTrack (FEFO Logic)'],
   },
   {
-    atomicNumber: 19,
-    symbol: 'Ql',
-    name: 'Quick Learner',
-    family: 'Interpersonal',
-    isBrand: false,
-    logoKey: 'learner',
-    description: 'Rapidly assimilating new frameworks, cloud APIs, and specialized domain paradigms.',
-    projects: ['AZ-900 & AI-900 Certifications'],
-  },
-  {
-    atomicNumber: 20,
-    symbol: 'Go',
-    name: 'Goal-Oriented',
-    family: 'Interpersonal',
-    isBrand: false,
-    logoKey: 'goal',
-    description: 'Driven to ship working software solutions and achieve competitive hackathon milestones.',
-    projects: ['Bharat Buildathon', 'Green Mobility Ideathon'],
-  },
-  {
-    atomicNumber: 21,
+    atomicNumber: 24,
     symbol: 'Cb',
     name: 'Collaboration',
     family: 'Interpersonal',
     isBrand: false,
     logoKey: 'collaboration',
-    description: 'Cohesive teamwork and clear technical communication in cross-functional hackathon squads.',
-    projects: ['ByteBuild 1.0', 'Tekathon 5.0 SIH', 'PSB IDEA 2.0'],
-  },
-  {
-    atomicNumber: 22,
-    symbol: 'Ad',
-    name: 'Adaptability',
-    family: 'Interpersonal',
-    isBrand: false,
-    logoKey: 'adaptability',
-    description: 'Flexibility transitioning across system programming in C, simulation in C++, and applied AI in Python.',
-    projects: ['Instruction Set Simulator', 'AI Email Classifier', 'Library Management System'],
+    description:
+      'Cross-functional teamwork on product ideation, rapid prototyping, and competitive hackathons.',
+    projects: ['ALLOY (Team PILRS)', 'HacXLerate 2026', 'ByteBuild 1.0'],
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'instruction-set-simulator',
+    id: 'ai-email-priority-classifier',
     number: '01',
-    title: 'Instruction Set Simulator',
-    kicker: 'C++ · STL Stack · Computer Architecture',
-    description:
-      'Developed a C++-based simulator that converts arithmetic expressions from infix to postfix notation using stack-based processing and validates user input. Generated equivalent 3-address, 2-address, 1-address, and 0-address CPU instructions, simulating different instruction formats and operand-handling mechanisms. Compared instruction counts across all four formats, demonstrating the relationship between instruction architecture, register/accumulator usage, and execution steps.',
-    features: [
-      'Infix to postfix conversion using STL stack processing and input syntax validation',
-      'Generates equivalent 3-address, 2-address, 1-address (accumulator), and 0-address (stack) instructions',
-      'Simulates different instruction formats and operand-handling mechanisms',
-      'Compares instruction counts across all four formats, analyzing CPU execution steps and register efficiency',
-    ],
-    technologies: ['C++', 'STL Stack', 'Computer Architecture', 'Assembly', 'Git'],
-    githubUrl: 'https://github.com/saanvi-aggarwal/Instruction-Set-Simulator.git',
-    repoName: 'Instruction-Set-Simulator',
-    mockupType: 'instruction-simulator',
-  },
-  {
-    id: 'ai-email-classifier',
-    number: '02',
-    title: 'AI Email Classifier',
+    title: 'AI Email Priority Classifier',
     kicker: 'Python · Machine Learning · NLP',
     description:
-      'Developed a machine learning system to automatically classify and organize emails based on their content. Applied NLP preprocessing and feature extraction to convert text into machine-readable representations for classification.',
+      'Developed an email classification system using TF-IDF and Logistic Regression to categorize emails into High, Medium and Low priority. Achieved a reported model accuracy of 81% and developed an interactive Streamlit interface.',
     features: [
-      'Automated email classification and categorization by subject & content semantics',
-      'NLP preprocessing pipeline with text tokenization and stop-word filtering',
-      'Feature extraction techniques to create machine-readable vectors',
-      'Trained model inference for accurate sorting into custom inbox categories',
+      'Categorizes incoming emails into High, Medium, and Low priority tiers',
+      'TF-IDF text vectorization and NLP preprocessing pipeline',
+      'Logistic Regression classifier achieving 81% reported model accuracy',
+      'Interactive Streamlit web interface for live priority prediction',
     ],
-    technologies: ['Python', 'Machine Learning', 'NLP', 'Git', 'GitHub'],
-    githubUrl: 'https://github.com/saanvi-aggarwal/AI-Email-Classifier.git',
+    technologies: ['Python', 'Machine Learning', 'NLP', 'TF-IDF', 'Logistic Regression', 'Streamlit'],
+    githubUrl: 'https://github.com/saanvi-aggarwal/AI-Email-Classifier',
     repoName: 'AI-Email-Classifier',
     mockupType: 'email-classifier',
   },
   {
-    id: 'library-management-system',
-    number: '03',
-    title: 'Library Management System',
-    kicker: 'C · Data Structures · File Handling',
+    id: 'medtrack',
+    number: '02',
+    title: 'MedTrack – Medicine Expiry & Stock Monitoring',
+    kicker: 'Java Swing · JDBC · MariaDB',
     description:
-      'Developed a console-based Library Management System to manage book records, issue and return operations, and user information. Implemented core functionalities using functions, arrays, structures, and file handling in C. Designed menu-driven operations to simplify book management and improve record accessibility.',
+      'Developed a desktop application using Java Swing, JDBC and MariaDB for medicine inventory, batch management and expiry monitoring. Implemented FEFO-based stock allocation, low-stock alerts and purchase and sale tracking.',
     features: [
-      'Console-based book cataloguing with real-time record lookup',
-      'Issue and return management with automatic status updates',
-      'Core functionalities structured with custom C structs and file handling',
-      'Intuitive menu-driven operations simplifying inventory accessibility',
+      'Desktop inventory application built with Java Swing and JDBC',
+      'FEFO-based (First-Expired, First-Out) stock allocation engine',
+      'Batch management with real-time expiry monitoring and low-stock alerts',
+      'Persistent purchase and sale tracking backed by MariaDB',
     ],
-    technologies: ['C', 'Structures', 'File Handling', 'Arrays', 'Git'],
-    githubUrl: 'https://github.com/saanvi-aggarwal/25BAI10045-library-management.git',
-    repoName: '25BAI10045-library-management',
-    mockupType: 'library-management',
+    technologies: ['Java', 'Java Swing', 'JDBC', 'MariaDB', 'SQL', 'FEFO'],
+    githubUrl: 'https://github.com/saanvi-aggarwal/MedTrack',
+    repoName: 'MedTrack',
+    mockupType: 'medtrack',
+  },
+  {
+    id: 'alloy-marketplace',
+    number: '03',
+    title: 'ALLOY – AI Creator Marketplace',
+    kicker: 'AI-Assisted Prototyping · Product Design · Team PILRS',
+    description:
+      'Collaborated on an AI-assisted marketplace prototype connecting AI content creators with brands and agencies. Contributed to product ideation, feature planning and rapid prototyping as part of Team PILRS.',
+    features: [
+      'Marketplace prototype connecting AI content creators with brands and agencies',
+      'AI-assisted matching and workflow discovery experience',
+      'End-to-end product ideation and structured feature planning',
+      'Rapid collaborative prototyping delivered as part of Team PILRS',
+    ],
+    technologies: ['AI Prototyping', 'Product Ideation', 'Feature Planning', 'Team PILRS', 'GitHub'],
+    githubUrl: 'https://github.com/gabalaxya108-stack/ALLOY_marketplace',
+    repoName: 'ALLOY_marketplace',
+    mockupType: 'alloy-marketplace',
   },
 ];
 
@@ -596,6 +560,20 @@ export const CERTIFICATIONS: CertificationItem[] = [
     imageUrl: '/certificates/azure-ai-fundamentals.png',
     pdfUrl: '/certificates/azure-ai-fundamentals.pdf',
   },
+  {
+    id: 'dp-900',
+    number: '03',
+    title: 'Microsoft Azure Data Fundamentals',
+    code: 'DP-900',
+    issuer: 'Microsoft',
+    year: '2026',
+    issueDate: 'November 18, 2026',
+    verificationCode: 'wB2QU-2FMV',
+    description:
+      'Validated foundational knowledge of core data concepts, relational and non-relational data workloads, and analytics services on Microsoft Azure.',
+    imageUrl: '/certificates/azure-dp900.png',
+    pdfUrl: '/certificates/azure-dp900.pdf',
+  },
 ];
 
 export const EDUCATION: EducationItem[] = [
@@ -606,7 +584,7 @@ export const EDUCATION: EducationItem[] = [
     grade: 'CGPA: 9.37',
     gradeType: 'CGPA',
     details:
-      'Specializing in Artificial Intelligence with core coursework in C++, Python, Java, Data Structures & Algorithms, SQL, and Machine Learning.',
+      'Specializing in Artificial Intelligence with core coursework in Python, Java, C++, Data Structures & Algorithms, DBMS, Machine Learning, and Data Analysis.',
   },
   {
     degree: 'Senior Secondary (Class XII) – CBSE',
@@ -648,7 +626,8 @@ export const TIMELINE: TimelineItem[] = [
     year: '2025 – 2029',
     title: 'B.E. Computer Science and Engineering (AI)',
     place: 'Chandigarh University, Mohali, Punjab',
-    detail: 'Pursuing undergraduate degree in CSE (AI) with a 9.37 CGPA. Deepening focus in computer architecture, C++, algorithms, and AI.',
+    detail:
+      'Pursuing undergraduate degree in CSE (AI) with a 9.37 CGPA. Focusing on Python, Java, C++, Data Structures & Algorithms, Machine Learning, and Data Analysis.',
     category: 'education',
     highlight: true,
   },
@@ -656,8 +635,9 @@ export const TIMELINE: TimelineItem[] = [
     id: 't-9',
     year: 'Future',
     title: 'Next — Your team?',
-    place: 'Software & AI Engineering',
-    detail: 'Open for Software Development, Machine Learning, and Engineering internships. Ready to contribute code from day one.',
+    place: 'AI Engineering & Software Development',
+    detail:
+      'Open for AI Engineering, Machine Learning, and Software Development internships. Ready to contribute from day one.',
     category: 'next',
     highlight: true,
   },
@@ -666,15 +646,37 @@ export const TIMELINE: TimelineItem[] = [
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'ach-1',
-    index: '01 / 06',
+    index: '01 / 04',
+    metric: 'Top 1%',
+    numericTarget: 1,
+    prefix: 'Top ',
+    suffix: '% of ~800 Teams',
+    label: 'Grand Finalist – HacXLerate 2026',
+    platform: 'HacXLerate 2026 · byteXL',
+    logoKey: 'ideathon',
+    brandColor: '#0d0d0d',
+    detail: 'Top 1% of approximately 800 teams, Team PILRS.',
+    images: [
+      '/achievements/hacxlerate-1.jpg',
+      '/achievements/hacxlerate-2.jpg',
+    ],
+    imageCaptions: [
+      'Certificate of Excellence — HacXLerate 2026 Grand Finale',
+      'Grand Finale Trophy & Certificate Presentation',
+    ],
+    imageTypes: ['certificate', 'photo'],
+  },
+  {
+    id: 'ach-2',
+    index: '02 / 04',
     metric: '1',
     numericTarget: 1,
     suffix: 'st Runner-Up',
-    label: 'Bharat Buildathon: Data to Quest (2026)',
+    label: 'First Runner-Up – Bharat Buildathon: Data to Quest 2026',
     platform: 'Bharat Buildathon',
     logoKey: 'ideathon',
     brandColor: '#f59e0b',
-    detail: 'Developed SARTHI AI, an AI-powered platform for improving access to and understanding of government schemes.',
+    detail: 'Secured First Runner-Up position at Bharat Buildathon: Data to Quest 2026.',
     images: [
       '/achievements/bharat-buildathon-1.jpg',
       '/achievements/bharat-buildathon-2.jpg',
@@ -686,37 +688,37 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     imageType: 'photo',
   },
   {
-    id: 'ach-2',
-    index: '02 / 06',
+    id: 'ach-3',
+    index: '03 / 04',
     metric: '10',
     numericTarget: 10,
     suffix: ' (Top 10)',
-    label: 'Top 10 — ByteBuild 1.0',
-    platform: 'ByteBuild Hackathon',
+    label: 'Top 10 Finalist – ByteBuild 1.0',
+    platform: 'ByteXL & Chandigarh University',
     logoKey: 'ideathon',
     brandColor: '#8b5cf6',
-    detail: 'Secured a Top 10 position in a 24-hour hackathon and presented the developed solution to a panel of judges.',
+    detail: '24-hour hackathon by ByteXL and Chandigarh University.',
     images: [
       '/achievements/bytebuild-1.jpg',
       '/achievements/bytebuild-2.jpg',
     ],
     imageCaptions: [
       'Certificate of Participation (Byte Build 1.0)',
-      'Live SAAR Project Pitch in front of Judges',
+      'Live Project Pitch in front of Judges',
     ],
     imageTypes: ['certificate', 'photo'],
   },
   {
-    id: 'ach-3',
-    index: '03 / 06',
+    id: 'ach-4',
+    index: '04 / 04',
     metric: '3',
     numericTarget: 3,
     suffix: 'rd Position',
-    label: 'Integrated Green Mobility Ideathon 2026',
+    label: '3rd Position – Integrated Green Mobility Ideathon 2026',
     platform: 'Ideathon 2026',
     logoKey: 'ideathon',
     brandColor: '#10b981',
-    detail: 'Designed a Hybrid Smart Road Energy System combining regenerative speed breakers and micro energy harvesting.',
+    detail: 'Proposed a hybrid road energy harvesting system.',
     images: [
       '/achievements/integrated-ideathon-1.jpg',
       '/achievements/integrated-ideathon-2.jpg',
@@ -726,38 +728,5 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       'Team Members with Certificates of Achievement',
     ],
     imageType: 'photo',
-  },
-  {
-    id: 'ach-4',
-    index: '04 / 06',
-    label: 'Tekathon 5.0 — SIH Internal Round',
-    platform: 'Smart India Hackathon',
-    logoKey: 'cu',
-    brandColor: '#ea580c',
-    detail: 'Competed in the Smart India Hackathon internal round, advancing through the PPT stage with an AI IP & regulatory guidance solution.',
-  },
-  {
-    id: 'ach-5',
-    index: '05 / 06',
-    label: 'PSB Hackathon IDEA 2.0 (AI-CSPARC)',
-    platform: 'PSB Hackathon',
-    logoKey: 'psb',
-    brandColor: '#2563eb',
-    detail: 'AI-powered innovation for customer security, privacy, assurance, reliance, and convenience.',
-  },
-  {
-    id: 'ach-6',
-    index: '06 / 06',
-    metric: 'IEEE Council',
-    label: 'HERizon 1.0 Hackathon',
-    platform: 'Chandigarh University',
-    logoKey: 'cu',
-    brandColor: '#e11d48',
-    detail: 'Participated as part of team Quad X at Chandigarh University in collaboration with IEEE India Council to develop a technology-driven solution.',
-    images: ['/achievements/herizon-1.jpg'],
-    imageCaptions: [
-      'Certificate of Participation (HERizon 2026 · IEEE India Council)',
-    ],
-    imageType: 'certificate',
   },
 ];
