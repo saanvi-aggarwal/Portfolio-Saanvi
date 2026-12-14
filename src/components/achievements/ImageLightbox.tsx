@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 
 interface ImageLightboxProps {
@@ -147,14 +148,15 @@ export function ImageLightbox({
     touchStartY.current = null;
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`Expanded preview of ${title}`}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/85 backdrop-blur-md select-none ${
+      data-lenis-prevent
+      className={`fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/85 backdrop-blur-md select-none ${
         prefersReduced ? '' : 'transition-opacity duration-300'
       }`}
       onClick={onClose}
@@ -267,6 +269,7 @@ export function ImageLightbox({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

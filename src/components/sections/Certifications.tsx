@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { CERTIFICATIONS, CertificationItem } from '@/lib/data';
 import { TechLogo } from '@/components/ui/TechLogo';
@@ -61,11 +62,11 @@ export function Certifications() {
           </div>
 
           {/* Right: Rich Certificate Showcase Cards */}
-          <div className="flex flex-col gap-10 sm:gap-14 rv stagger-1">
-            {CERTIFICATIONS.map((cert) => (
+          <div className="flex flex-col gap-10 sm:gap-14">
+            {CERTIFICATIONS.map((cert, idx) => (
               <div
                 key={cert.id}
-                className="group rounded-3xl bg-white border border-[rgba(13,13,13,0.1)] p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-300"
+                className={`group rounded-3xl bg-white border border-[rgba(13,13,13,0.1)] p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-300 rv stagger-${Math.min(idx + 1, 3)}`}
               >
                 <div className="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-8 items-center">
                   {/* Left: Metadata, Title, Description, and Actions */}
@@ -150,6 +151,7 @@ export function Certifications() {
                           src={cert.imageUrl}
                           alt={`${cert.title} Certificate`}
                           fill
+                          unoptimized
                           sizes="(max-width: 768px) 100vw, 420px"
                           className="object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
                         />
@@ -177,95 +179,101 @@ export function Certifications() {
         </div>
       </div>
 
-      {/* Full-Screen Lightbox Modal */}
-      {activeCert && activeCert.imageUrl && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-cert-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
-          onClick={() => setActiveCert(null)}
-        >
+      {/* Full-Screen Lightbox Modal (portaled to document.body so parent transforms never trap fixed positioning) */}
+      {activeCert &&
+        activeCert.imageUrl &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20 select-none animate-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-cert-title"
+            data-lenis-prevent
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md"
+            onClick={() => setActiveCert(null)}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[rgba(13,13,13,0.08)] bg-[#fcfbf9]">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#f4f2ee] flex items-center justify-center p-1.5 border border-[rgba(13,13,13,0.06)]">
-                  <TechLogo name={activeCert.issuer} logoKey="azure" size={20} />
+            <div
+              className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20 select-none"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-6 py-4 border-b border-[rgba(13,13,13,0.08)] bg-[#fcfbf9]">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-[#f4f2ee] flex items-center justify-center p-1.5 border border-[rgba(13,13,13,0.06)]">
+                    <TechLogo name={activeCert.issuer} logoKey="azure" size={20} />
+                  </div>
+                  <div>
+                    <h3 id="modal-cert-title" className="font-sans font-bold text-base sm:text-lg text-[#0d0d0d]">
+                      {activeCert.title}
+                    </h3>
+                    <p className="font-mono text-xs text-[#77756f]">
+                      {activeCert.issuer} · {activeCert.code} {activeCert.issueDate ? `· ${activeCert.issueDate}` : ''}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 id="modal-cert-title" className="font-sans font-bold text-base sm:text-lg text-[#0d0d0d]">
-                    {activeCert.title}
-                  </h3>
-                  <p className="font-mono text-xs text-[#77756f]">
-                    {activeCert.issuer} · {activeCert.code} {activeCert.issueDate ? `· ${activeCert.issueDate}` : ''}
-                  </p>
-                </div>
-              </div>
 
-              {/* Close Button */}
-              <button
-                type="button"
-                onClick={() => setActiveCert(null)}
-                aria-label="Close certificate preview"
-                className="w-10 h-10 rounded-full border border-[rgba(13,13,13,0.15)] bg-white hover:bg-[#0d0d0d] hover:text-white flex items-center justify-center font-mono text-sm transition-colors cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Modal Certificate Image Body */}
-            <div className="relative w-full overflow-auto bg-[#1a1a1a] flex items-center justify-center p-2 sm:p-6">
-              <div className="relative w-full aspect-[4/3] max-h-[70vh] rounded-lg overflow-hidden shadow-2xl bg-white border border-white/10">
-                <Image
-                  src={activeCert.imageUrl}
-                  alt={activeCert.title}
-                  fill
-                  sizes="(max-width: 1200px) 100vw, 1000px"
-                  className="object-contain"
-                  priority
-                />
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 border-t border-[rgba(13,13,13,0.08)] bg-[#fcfbf9]">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#77756f]">
-                <span>Official Microsoft Credential</span>
-                {activeCert.verificationCode && (
-                  <span className="text-[#0d0d0d] font-medium">
-                    · Verify: {activeCert.verificationCode}
-                  </span>
-                )}
-              </div>
-
-              <div className="flex items-center gap-3">
-                {activeCert.pdfUrl && (
-                  <a
-                    href={activeCert.pdfUrl}
-                    download
-                    className="btn-pill-primary text-xs !py-2 !px-4 flex items-center gap-1.5"
-                  >
-                    <span>Download PDF</span>
-                    <span className="font-mono text-xs">↓</span>
-                  </a>
-                )}
-
+                {/* Close Button */}
                 <button
                   type="button"
                   onClick={() => setActiveCert(null)}
-                  className="btn-pill-secondary text-xs !py-2 !px-4 cursor-pointer"
+                  aria-label="Close certificate preview"
+                  className="w-10 h-10 rounded-full border border-[rgba(13,13,13,0.15)] bg-white hover:bg-[#0d0d0d] hover:text-white flex items-center justify-center font-mono text-sm transition-colors cursor-pointer"
                 >
-                  Close
+                  ✕
                 </button>
               </div>
+
+              {/* Modal Certificate Image Body */}
+              <div className="relative w-full overflow-auto bg-[#1a1a1a] flex items-center justify-center p-2 sm:p-6">
+                <div className="relative w-full max-w-[780px] aspect-[4/3] max-h-[68vh] rounded-lg overflow-hidden shadow-2xl bg-white border border-white/10">
+                  <Image
+                    src={activeCert.imageUrl}
+                    alt={activeCert.title}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 1200px) 100vw, 1000px"
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 border-t border-[rgba(13,13,13,0.08)] bg-[#fcfbf9]">
+                <div className="flex items-center gap-2 font-mono text-xs text-[#77756f]">
+                  <span>Official Microsoft Credential</span>
+                  {activeCert.verificationCode && (
+                    <span className="text-[#0d0d0d] font-medium">
+                      · Verify: {activeCert.verificationCode}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3">
+                  {activeCert.pdfUrl && (
+                    <a
+                      href={activeCert.pdfUrl}
+                      download
+                      className="btn-pill-primary text-xs !py-2 !px-4 flex items-center gap-1.5"
+                    >
+                      <span>Download PDF</span>
+                      <span className="font-mono text-xs">↓</span>
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveCert(null)}
+                    className="btn-pill-secondary text-xs !py-2 !px-4 cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

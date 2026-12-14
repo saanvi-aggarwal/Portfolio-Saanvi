@@ -1,20 +1,18 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { usePrefersReducedMotion, useRevealObserver } from '@/lib/hooks';
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const prefersReduced = usePrefersReducedMotion();
-  const [key, setKey] = useState(pathname);
 
   useRevealObserver();
 
   useEffect(() => {
     // Reset window scroll to top on route change
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    setKey(pathname);
   }, [pathname]);
 
   if (prefersReduced) {
@@ -23,8 +21,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      key={key}
-      className="w-full animate-[pageEnter_0.35s_cubic-bezier(0.16,1,0.3,1)_forwards]"
+      key={pathname}
+      className="w-full animate-[pageEnter_0.35s_cubic-bezier(0.16,1,0.3,1)]"
     >
       {children}
 
