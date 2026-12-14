@@ -321,7 +321,7 @@ function EmailClassifierMockup() {
       <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#141414] border border-[#2b2b2b] text-[10px]">
         <span className="text-[#f4f2ee] font-semibold">Streamlit · Priority Classifier</span>
         <span className="px-2 py-0.5 rounded bg-[#14532d] text-[#86efac] font-bold">
-          MODEL ACC: 81%
+          TF-IDF + LOGREG
         </span>
       </div>
 
@@ -584,8 +584,8 @@ function AlloyMarketplaceMockup() {
 
       {/* Prototype Status Strip */}
       <div className="flex items-center justify-between text-[9px] text-[#77756f] border-t border-[#262626] pt-2">
-        <span>AI-Assisted Creator ↔ Brand Discovery</span>
-        <span className="text-[#f4f2ee] font-bold">PROTOTYPE v1</span>
+        <span>Campaign-First Workflows · Groq LLaMA Matching</span>
+        <span className="text-[#f4f2ee] font-bold">REACT · SUPABASE</span>
       </div>
     </div>
   );

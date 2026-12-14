@@ -124,7 +124,7 @@ export const PROFILE: Profile = {
   initials: 'SA',
   role: 'Computer Science & Engineering (AI) Student',
   displayRole:
-    'Computer Science and Engineering (AI) student interested in AI engineering and software development.',
+    'Computer Science and Engineering (AI) undergraduate interested in Artificial Intelligence, Web Development and practical software solutions.',
   roleWordAccent: 'student',
   homeQuote: 'Building with curiosity, solving with logic, growing with every challenge.',
   email: 'saanviaggarwal62@gmail.com',
@@ -133,9 +133,9 @@ export const PROFILE: Profile = {
   location: 'Chandigarh, India',
   timeZone: 'Asia/Kolkata',
   resumeSummary:
-    'Computer Science and Engineering (AI) student with a foundation in Python, Java, C++, Data Structures and Algorithms, Machine Learning and Data Analysis. Interested in AI engineering and software development, with experience in academic projects, AI-assisted prototyping and collaborative problem-solving.',
+    'Computer Science and Engineering (AI) undergraduate at Chandigarh University with a foundation in Python, Java, SQL, Machine Learning and Data Analysis. Interested in Artificial Intelligence, Web Development and building practical software solutions, with experience in academic projects, AI-assisted development and competitive hackathons.',
   shortBio:
-    'Interested in AI engineering and software development, with experience in academic projects, AI-assisted prototyping and collaborative problem-solving.',
+    'Interested in Artificial Intelligence, Web Development and building practical software solutions, with experience in academic projects, AI-assisted development and competitive hackathons.',
   github: 'https://github.com/saanvi-aggarwal',
   linkedin: 'https://www.linkedin.com/in/saanvi-aggarwal019/',
   leetcode: 'https://leetcode.com/u/Saanvi-Aggarwal/',
@@ -187,6 +187,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Data Structures and Algorithms (DSA)',
       'Object-Oriented Programming (OOP)',
       'Database Management Systems (DBMS)',
+      'Operating Systems',
     ],
   },
   {
@@ -450,7 +451,7 @@ export const SKILLS: SkillItem[] = [
     logoKey: 'leadership',
     description:
       'Leading hackathon teams and coordinating product ideation, execution, and final pitches.',
-    projects: ['HacXLerate 2026 (Team PILRS)', 'Bharat Buildathon', 'ByteBuild 1.0'],
+    projects: ['HacXLerate 2026 (Team PILRS)', 'Bharat Buildathon', 'byteBuilt 1.0'],
   },
   {
     atomicNumber: 23,
@@ -472,7 +473,7 @@ export const SKILLS: SkillItem[] = [
     logoKey: 'collaboration',
     description:
       'Cross-functional teamwork on product ideation, rapid prototyping, and competitive hackathons.',
-    projects: ['ALLOY (Team PILRS)', 'HacXLerate 2026', 'ByteBuild 1.0'],
+    projects: ['ALLOY (Team PILRS)', 'HacXLerate 2026', 'byteBuilt 1.0'],
   },
 ];
 
@@ -483,12 +484,12 @@ export const PROJECTS: ProjectItem[] = [
     title: 'AI Email Priority Classifier',
     kicker: 'Python · Machine Learning · NLP',
     description:
-      'Developed an email classification system using TF-IDF and Logistic Regression to categorize emails into High, Medium and Low priority. Achieved a reported model accuracy of 81% and developed an interactive Streamlit interface.',
+      'Developed an email classification system using TF-IDF and Logistic Regression to categorize emails into High, Medium and Low priority. Developed an interactive Streamlit interface for real-time email priority prediction.',
     features: [
       'Categorizes incoming emails into High, Medium, and Low priority tiers',
       'TF-IDF text vectorization and NLP preprocessing pipeline',
-      'Logistic Regression classifier achieving 81% reported model accuracy',
-      'Interactive Streamlit web interface for live priority prediction',
+      'Logistic Regression classification model trained on email text features',
+      'Interactive Streamlit interface for real-time email priority prediction',
     ],
     technologies: ['Python', 'Machine Learning', 'NLP', 'TF-IDF', 'Logistic Regression', 'Streamlit'],
     githubUrl: 'https://github.com/saanvi-aggarwal/AI-Email-Classifier',
@@ -501,10 +502,10 @@ export const PROJECTS: ProjectItem[] = [
     title: 'MedTrack – Medicine Expiry & Stock Monitoring',
     kicker: 'Java Swing · JDBC · MariaDB',
     description:
-      'Developed a desktop application using Java Swing, JDBC and MariaDB for medicine inventory, batch management and expiry monitoring. Implemented FEFO-based stock allocation, low-stock alerts and purchase and sale tracking.',
+      'Developed a desktop application using Java Swing, JDBC and MariaDB for medicine inventory, batch management and expiry monitoring. Implemented First Expiry, First Out (FEFO) stock allocation, low-stock alerts and purchase and sale tracking.',
     features: [
       'Desktop inventory application built with Java Swing and JDBC',
-      'FEFO-based (First-Expired, First-Out) stock allocation engine',
+      'First Expiry, First Out (FEFO) stock allocation engine',
       'Batch management with real-time expiry monitoring and low-stock alerts',
       'Persistent purchase and sale tracking backed by MariaDB',
     ],
@@ -517,16 +518,16 @@ export const PROJECTS: ProjectItem[] = [
     id: 'alloy-marketplace',
     number: '03',
     title: 'ALLOY – AI Creator Marketplace',
-    kicker: 'AI-Assisted Prototyping · Product Design · Team PILRS',
+    kicker: 'React · Node.js · Supabase · PostgreSQL · Groq LLaMA',
     description:
-      'Collaborated on an AI-assisted marketplace prototype connecting AI content creators with brands and agencies. Contributed to product ideation, feature planning and rapid prototyping as part of Team PILRS.',
+      'Collaborated on an AI-assisted marketplace prototype connecting AI content creators with brands and agencies. Contributed to campaign-first user workflows, creator matching, feature planning and rapid prototyping as part of Team PILRS.',
     features: [
-      'Marketplace prototype connecting AI content creators with brands and agencies',
-      'AI-assisted matching and workflow discovery experience',
-      'End-to-end product ideation and structured feature planning',
-      'Rapid collaborative prototyping delivered as part of Team PILRS',
+      'AI-assisted marketplace connecting AI content creators with brands and agencies',
+      'Campaign-first user workflows and intelligent creator matching powered by Groq LLaMA',
+      'Full-stack prototype built with React, Node.js, Supabase, and PostgreSQL',
+      'Collaborative feature planning and rapid prototyping delivered with Team PILRS',
     ],
-    technologies: ['AI Prototyping', 'Product Ideation', 'Feature Planning', 'Team PILRS', 'GitHub'],
+    technologies: ['React', 'Node.js', 'Supabase', 'PostgreSQL', 'Groq LLaMA', 'Team PILRS'],
     githubUrl: 'https://github.com/gabalaxya108-stack/ALLOY_marketplace',
     repoName: 'ALLOY_marketplace',
     mockupType: 'alloy-marketplace',
@@ -627,7 +628,7 @@ export const TIMELINE: TimelineItem[] = [
     title: 'B.E. Computer Science and Engineering (AI)',
     place: 'Chandigarh University, Mohali, Punjab',
     detail:
-      'Pursuing undergraduate degree in CSE (AI) with a 9.37 CGPA. Focusing on Python, Java, C++, Data Structures & Algorithms, Machine Learning, and Data Analysis.',
+      'Pursuing undergraduate degree in CSE (AI) with a 9.37/10 CGPA. Focusing on Python, Java, SQL, Data Structures & Algorithms, Operating Systems, Machine Learning, and Data Analysis.',
     category: 'education',
     highlight: true,
   },
@@ -635,9 +636,9 @@ export const TIMELINE: TimelineItem[] = [
     id: 't-9',
     year: 'Future',
     title: 'Next — Your team?',
-    place: 'AI Engineering & Software Development',
+    place: 'AI, Web Development & Software Engineering',
     detail:
-      'Open for AI Engineering, Machine Learning, and Software Development internships. Ready to contribute from day one.',
+      'Open for Artificial Intelligence, Machine Learning, Web Development, and Software Development internships. Ready to contribute from day one.',
     category: 'next',
     highlight: true,
   },
@@ -655,7 +656,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     platform: 'HacXLerate 2026 · byteXL',
     logoKey: 'ideathon',
     brandColor: '#0d0d0d',
-    detail: 'Top 1% of approximately 800 teams, Team PILRS.',
+    detail: 'Top 1% of approximately 800 teams, Team PILRS (October 2026).',
     images: [
       '/achievements/hacxlerate-1.jpg',
       '/achievements/hacxlerate-2.jpg',
@@ -676,7 +677,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     platform: 'Bharat Buildathon',
     logoKey: 'ideathon',
     brandColor: '#f59e0b',
-    detail: 'Secured First Runner-Up position at Bharat Buildathon: Data to Quest 2026.',
+    detail: 'Secured First Runner-Up position at Bharat Buildathon: Data to Quest 2026 (August 2026).',
     images: [
       '/achievements/bharat-buildathon-1.jpg',
       '/achievements/bharat-buildathon-2.jpg',
@@ -693,17 +694,17 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     metric: '10',
     numericTarget: 10,
     suffix: ' (Top 10)',
-    label: 'Top 10 Finalist – ByteBuild 1.0',
-    platform: 'ByteXL & Chandigarh University',
+    label: 'Top 10 Finalist – byteBuilt 1.0',
+    platform: 'byteXL & Chandigarh University',
     logoKey: 'ideathon',
     brandColor: '#8b5cf6',
-    detail: '24-hour hackathon by ByteXL and Chandigarh University.',
+    detail: '24-hour hackathon by byteXL and Chandigarh University (September 2026).',
     images: [
-      '/achievements/bytebuild-1.jpg',
-      '/achievements/bytebuild-2.jpg',
+      '/achievements/bytebuilt-1.jpg',
+      '/achievements/bytebuilt-2.jpg',
     ],
     imageCaptions: [
-      'Certificate of Participation (Byte Build 1.0)',
+      'Certificate of Participation (byteBuilt 1.0)',
       'Live Project Pitch in front of Judges',
     ],
     imageTypes: ['certificate', 'photo'],

@@ -80,11 +80,11 @@ export const metadata: Metadata = {
     'Software Developer',
     'Portfolio',
   ],
-  metadataBase: new URL('https://saanviaggarwal.dev'),
+  metadataBase: new URL('https://portfolio-saanvi-ra38.vercel.app'),
   openGraph: {
     title: `${PROFILE.name} — ${PROFILE.role}`,
     description: PROFILE.resumeSummary,
-    url: 'https://saanviaggarwal.dev',
+    url: 'https://portfolio-saanvi-ra38.vercel.app',
     siteName: `${PROFILE.name} Portfolio`,
     images: [
       {

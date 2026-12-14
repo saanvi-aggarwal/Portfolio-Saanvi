@@ -21,7 +21,7 @@ export function About() {
     let velocity = 0;
     let lastX = 0;
     let isHovering = false;
-    let startTime = Date.now();
+    const startTime = Date.now();
 
     const handleMouseMove = (e: MouseEvent) => {
       const currentX = e.clientX;
@@ -77,11 +77,11 @@ export function About() {
   }, [prefersReduced]);
 
   const academicInterests = [
-    'AI Engineering',
+    'Artificial Intelligence',
+    'Web Development',
     'Machine Learning & NLP',
     'Data Structures & Algorithms',
     'Data Analysis & EDA',
-    'Software Development',
   ];
 
   return (
@@ -476,7 +476,7 @@ export function About() {
 
               <div className="relative pl-4 border-l-2 border-[#0d0d0d]/20 py-1">
                 <p className="text-sm sm:text-base text-[#3a3a3a] leading-relaxed">
-                  I want to grow into an engineer who builds reliable, practical AI-driven software—from data preprocessing and machine learning pipelines to usable full-stack applications. Over the coming years, I aim to deepen my foundations in AI engineering, data analysis, and algorithmic problem-solving, while collaborating on real-world products through internships, hackathons, and rapid prototyping.
+                  I want to grow into an engineer who builds reliable, practical AI-driven and web-based software—from data analysis and machine learning pipelines to full-stack applications. Over the coming years, I aim to deepen my foundations in Artificial Intelligence, Web Development, and algorithmic problem-solving, while collaborating on real-world products through internships, academic projects, and competitive hackathons.
                 </p>
               </div>
             </div>
